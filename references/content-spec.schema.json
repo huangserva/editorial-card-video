@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "editorial-card-infographic-content-spec.schema.json",
+  "title": "Editorial Card Infographic Content Spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "scenes"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "kicker", "width", "height", "fps", "duration"],
+      "properties": {
+        "title": { "type": "string" },
+        "kicker": { "type": "string" },
+        "width": { "type": "integer", "const": 1920 },
+        "height": { "type": "integer", "const": 1080 },
+        "fps": { "type": "integer", "const": 24 },
+        "duration": { "type": "number", "minimum": 18, "maximum": 24 },
+        "bgm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": { "type": "string", "enum": ["generated-ambient", "external-window"] },
+            "description": { "type": "string" },
+            "file": { "type": "string" },
+            "start": { "type": "number", "minimum": 0 },
+            "end": { "type": "number", "minimum": 0 },
+            "fadeIn": { "type": "number", "minimum": 0 },
+            "fadeOut": { "type": "number", "minimum": 0 },
+            "targetLufs": { "type": "number" }
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "blueprint", "duration", "kicker", "titleLines", "body"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "blueprint": {
+            "type": "string",
+            "enum": [
+              "intro",
+              "platform-rules",
+              "information-budget",
+              "material-layouts",
+              "long-video-diagnosis",
+              "closing-principles"
+            ]
+          },
+          "duration": { "type": "number", "minimum": 2.0, "maximum": 8.0 },
+          "swapAt": { "type": "number", "minimum": 0.5, "maximum": 4.2 },
+          "holdPrimaryBatch": { "type": "boolean" },
+          "kicker": { "type": "string" },
+          "titleLines": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": { "type": "string" }
+          },
+          "accentText": { "type": "string" },
+          "body": { "type": "string" },
+          "highlight": { "type": "string" },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["number", "label", "sub"],
+              "properties": {
+                "number": { "type": "string" },
+                "label": { "type": "string" },
+                "sub": { "type": "string" }
+              }
+            }
+          },
+          "stats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["value", "unit", "label"],
+              "properties": {
+                "value": { "type": "string" },
+                "unit": { "type": "string" },
+                "label": { "type": "string" }
+              }
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": { "type": "string" },
+                "active": { "type": "boolean" }
+              }
+            }
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["image", "title", "caption"],
+              "properties": {
+                "image": { "type": "string" },
+                "media": { "$ref": "#/$defs/media" },
+                "title": { "type": "string" },
+                "caption": { "type": "string" },
+                "aside": { "type": "string" },
+                "kicker": { "type": "string" },
+                "dark": { "type": "boolean" }
+              }
+            }
+          },
+          "swapCards": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/card" }
+          },
+          "layouts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": { "type": "string" },
+                "image": { "type": "string" },
+                "caption": { "type": "string" }
+              }
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["number", "label"],
+              "properties": {
+                "number": { "type": "string" },
+                "label": { "type": "string" }
+              }
+            }
+          },
+          "cells": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "card": {
+      "type": "object",
+      "required": ["image", "title", "caption"],
+      "properties": {
+        "image": { "type": "string" },
+        "media": { "$ref": "#/$defs/media" },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "aside": { "type": "string" },
+        "kicker": { "type": "string" },
+        "dark": { "type": "boolean" }
+      }
+    },
+    "media": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "enum": ["image", "video"] },
+        "role": { "type": "string", "enum": ["image-well", "guizang-card"] },
+        "focus": { "type": "string", "enum": ["face-top", "center-top", "center", "none"] },
+        "src": { "type": "string" },
+        "poster": { "type": "string" }
+      }
+    }
+  }
+}

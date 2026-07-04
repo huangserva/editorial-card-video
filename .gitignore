@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+local-tests/
+out/
+node_modules/

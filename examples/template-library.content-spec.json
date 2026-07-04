@@ -1,0 +1,291 @@
+{
+  "meta": {
+    "title": "AI视频样板库纸感信息卡样片",
+    "kicker": "MV TEMPLATE LIBRARY",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "duration": 20.8,
+    "bgm": {
+      "mode": "generated-ambient",
+      "description": "Portable example fallback. The accepted sample used an external BGM window; pass meta.bgm.file in your own spec when a real music bed is available."
+    }
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "blueprint": "intro",
+      "duration": 3.6,
+      "swapAt": 2.8,
+      "kicker": "MV TEMPLATE LIBRARY",
+      "titleLines": [
+        "AI视频样板库",
+        "从成片到一键生成"
+      ],
+      "accentText": "AI",
+      "body": "把已验收成片、可复用配方和门禁证据放到同一套库里，下一支片先选样板再改内容。",
+      "highlight": "成片库 + 配方库 + 内容表，组成可复用的视频生产线。",
+      "steps": [
+        {
+          "number": "01",
+          "label": "FINAL",
+          "sub": "成片库"
+        },
+        {
+          "number": "02",
+          "label": "RECIPE",
+          "sub": "配方库"
+        },
+        {
+          "number": "03",
+          "label": "SPEC",
+          "sub": "内容表"
+        },
+        {
+          "number": "04",
+          "label": "QC",
+          "sub": "门禁"
+        }
+      ],
+      "cards": [
+        {
+          "image": "mv_yamdrok.jpg",
+          "title": "羊湖景观MV",
+          "caption": "R2V 多镜头 + 零闪接缝",
+          "kicker": "FINAL 01",
+          "dark": true
+        },
+        {
+          "image": "mv_boycat.jpg",
+          "title": "叙事短片",
+          "caption": "分镜融合 + 帧续接",
+          "kicker": "FINAL 05"
+        },
+        {
+          "image": "mv_shenlao.jpg",
+          "title": "真实UI讲解",
+          "caption": "透明卡片 + MG证据",
+          "kicker": "FINAL 07"
+        }
+      ],
+      "swapCards": [
+        {
+          "image": "mv_template3.jpg",
+          "title": "数字人讲解",
+          "caption": "口型稳定 + 身份锁定",
+          "kicker": "FINAL 02",
+          "dark": true
+        },
+        {
+          "image": "mv_m1.jpg",
+          "title": "手势数字人",
+          "caption": "丰富手势不碰脸",
+          "kicker": "FINAL 03"
+        },
+        {
+          "image": "mv_absurd.jpg",
+          "title": "长MV总装",
+          "caption": "光弧、字幕和音乐剪辑",
+          "kicker": "FINAL 04",
+          "dark": true
+        }
+      ]
+    },
+    {
+      "id": "library-scope",
+      "blueprint": "platform-rules",
+      "duration": 3.1,
+      "kicker": "LIBRARY SCOPE",
+      "titleLines": [
+        "先看成片",
+        "再选做法"
+      ],
+      "body": "成片库保存最终交付，配方库沉淀可复用流程，内容表只负责替换主题和素材。",
+      "stats": [
+        {
+          "value": "7",
+          "unit": "支",
+          "label": "已归档可复看片例"
+        },
+        {
+          "value": "4",
+          "unit": "套",
+          "label": "已沉淀生成配方"
+        }
+      ],
+      "cards": [
+        {
+          "image": "mv_template3.jpg",
+          "title": "数字人口播",
+          "caption": "适合产品说明、知识讲解和短脚本",
+          "kicker": "DIGITAL HUMAN"
+        },
+        {
+          "image": "mv_yamdrok.jpg",
+          "title": "景观音乐MV",
+          "caption": "分镜表驱动，接缝用门禁验证",
+          "kicker": "MUSIC MV",
+          "dark": true
+        }
+      ]
+    },
+    {
+      "id": "generation-budget",
+      "blueprint": "information-budget",
+      "duration": 3.2,
+      "kicker": "GENERATION BUDGET",
+      "titleLines": [
+        "一键生成",
+        "不是跳过规范"
+      ],
+      "body": "一键生成只替换内容表；真正稳定的是素材命名、镜头意图、配方参数和验收门禁。",
+      "items": [
+        {
+          "label": "选成片基准"
+        },
+        {
+          "label": "套用配方"
+        },
+        {
+          "label": "填写内容表",
+          "active": true
+        },
+        {
+          "label": "跑QC门禁"
+        }
+      ],
+      "cards": [
+        {
+          "image": "mv_boycat.jpg",
+          "title": "帧续接叙事",
+          "caption": "动作beat能独立返修",
+          "kicker": "FRAMECHAIN"
+        },
+        {
+          "image": "mv_shenlao.jpg",
+          "title": "真实UI MG",
+          "caption": "组件位置与文字边界可复核",
+          "kicker": "REAL UI",
+          "dark": true
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "blueprint": "material-layouts",
+      "duration": 3.6,
+      "kicker": "MATERIAL FIRST",
+      "titleLines": [
+        "素材先归档",
+        "版式才稳定"
+      ],
+      "body": "同一内容表可以调用不同类型的最终片例：景观、数字人、叙事短片和真实UI。",
+      "layouts": [
+        {
+          "label": "R2V MV",
+          "image": "mv_yamdrok.jpg",
+          "caption": "景观运镜和接缝门禁"
+        },
+        {
+          "label": "TALKING HEAD",
+          "image": "mv_template3.jpg",
+          "caption": "数字人身份与口型"
+        },
+        {
+          "label": "STORY BEAT",
+          "image": "mv_boycat.jpg",
+          "caption": "分镜动作与帧续接"
+        },
+        {
+          "label": "REAL UI",
+          "image": "mv_shenlao.jpg",
+          "caption": "界面组件和MG证据"
+        }
+      ]
+    },
+    {
+      "id": "diagnosis",
+      "blueprint": "long-video-diagnosis",
+      "duration": 3.2,
+      "kicker": "QUALITY GATES",
+      "titleLines": [
+        "生成之后",
+        "必须能证明"
+      ],
+      "body": "每条样板都要留下路径、MD5、ffprobe、抽帧contact和已知风险，而不是只留一个好看的预览。",
+      "rows": [
+        {
+          "number": "01",
+          "label": "路径和MD5能追溯"
+        },
+        {
+          "number": "02",
+          "label": "六场景抽帧可复看"
+        },
+        {
+          "number": "03",
+          "label": "问题清单进入配方规范"
+        }
+      ],
+      "cards": [
+        {
+          "image": "mv_absurd.jpg",
+          "title": "长片总装",
+          "caption": "音乐节奏、字幕和镜头替换",
+          "kicker": "LONG MV"
+        },
+        {
+          "image": "mv_m1.jpg",
+          "title": "手势门禁",
+          "caption": "手不过脸，动作不过界",
+          "kicker": "GESTURE"
+        },
+        {
+          "image": "mv_yamdrok.jpg",
+          "title": "接缝门禁",
+          "caption": "黑场、亮度和尾帧裂化",
+          "kicker": "SEAM QC",
+          "dark": true
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "blueprint": "closing-principles",
+      "duration": 4.1,
+      "kicker": "ONE SPEC TO VIDEO",
+      "titleLines": [
+        "换一份内容表",
+        "生成另一支样片"
+      ],
+      "body": "这次只换主题和配图，版式、节奏、纸感视觉和BGM管线保持不动，用来验证样板的一键生成属性。",
+      "cells": [
+        "成片可复用",
+        "配方可复刻",
+        "内容可替换",
+        "证据可追溯"
+      ],
+      "cards": [
+        {
+          "image": "mv_template3.jpg",
+          "title": "口播样板",
+          "caption": "脚本换新，角色稳定",
+          "kicker": "DH"
+        },
+        {
+          "image": "mv_boycat.jpg",
+          "title": "叙事样板",
+          "caption": "动作beat可独立返修",
+          "kicker": "STORY",
+          "dark": true
+        },
+        {
+          "image": "mv_shenlao.jpg",
+          "title": "UI样板",
+          "caption": "真实数据卡片可替换",
+          "kicker": "UI"
+        }
+      ]
+    }
+  ]
+}

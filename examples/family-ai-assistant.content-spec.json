@@ -1,0 +1,417 @@
+{
+  "meta": {
+    "title": "家庭AI助手纸感信息卡样片",
+    "kicker": "FAMILY AI ASSISTANT",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "duration": 24,
+    "bgm": {
+      "mode": "external-window",
+      "file": "assets/bgm/your-music.mp3",
+      "start": 34,
+      "end": 58,
+      "fadeIn": 0.5,
+      "fadeOut": 1,
+      "targetLufs": -18,
+      "description": "Use Huang-provided instrumental BGM, 34.0s-58.0s energetic plateau, normalized for background level.",
+      "_note": "Replace with your own BGM; window start/end seconds select the climax section."
+    }
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "blueprint": "intro",
+      "duration": 7.8,
+      "swapAt": 3.18,
+      "holdPrimaryBatch": true,
+      "kicker": "FAMILY AI ASSISTANT",
+      "titleLines": [
+        "家庭AI助手",
+        "一眼看清全家动态"
+      ],
+      "accentText": "AI",
+      "body": "日程、任务、三餐、教育，先被整理成四张能读懂的生活信息卡。",
+      "highlight": "把全家的琐事，压成一张清楚的每日看板。",
+      "steps": [
+        {
+          "number": "01",
+          "label": "SCHEDULE",
+          "sub": "日程"
+        },
+        {
+          "number": "02",
+          "label": "TASKS",
+          "sub": "任务"
+        },
+        {
+          "number": "03",
+          "label": "MEALS",
+          "sub": "三餐"
+        },
+        {
+          "number": "04",
+          "label": "EDU",
+          "sub": "教育"
+        }
+      ],
+      "cards": [
+        {
+          "image": "gzc_home_brief_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_home_brief_intra.mp4",
+            "poster": "gzc_home_brief_key.jpg",
+            "focus": "face-top"
+          },
+          "title": "全家动态",
+          "caption": "日程、任务、三餐与学习反馈",
+          "aside": "家庭晨报式状态摘要",
+          "kicker": "HOME BRIEF",
+          "dark": true
+        },
+        {
+          "image": "gzc_morning_flow_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_morning_flow_intra.mp4",
+            "poster": "gzc_morning_flow_key.jpg",
+            "focus": "none"
+          },
+          "title": "今日重点",
+          "caption": "本周进度 78%",
+          "aside": "三件事先后扫读",
+          "kicker": "MORNING FLOW"
+        },
+        {
+          "image": "gzc_bedtime_note_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_bedtime_note_intra.mp4",
+            "poster": "gzc_bedtime_note_key.jpg",
+            "focus": "center"
+          },
+          "title": "睡前例行",
+          "caption": "轻提醒、低干扰",
+          "aside": "夜间只留低噪入口",
+          "kicker": "FAMILY NOTE"
+        }
+      ],
+      "swapCards": [
+        {
+          "image": "gzc_action_digest_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_action_digest_intra.mp4",
+            "poster": "gzc_action_digest_key.jpg",
+            "focus": "face-top"
+          },
+          "title": "待办收口",
+          "caption": "完成项和未完成项分开呈现",
+          "aside": "行动状态当场收拢",
+          "kicker": "ACTION DIGEST",
+          "dark": true
+        },
+        {
+          "image": "gzc_weekly_menu_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_weekly_menu_intra.mp4",
+            "poster": "gzc_weekly_menu_key.jpg",
+            "focus": "none"
+          },
+          "title": "本周菜单",
+          "caption": "三道推荐菜和偏好",
+          "aside": "菜单像编辑便签",
+          "kicker": "WEEK PLAN"
+        },
+        {
+          "image": "gzc_learning_loop_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_learning_loop_intra.mp4",
+            "poster": "gzc_learning_loop_key.jpg",
+            "focus": "face-top"
+          },
+          "title": "学习反馈",
+          "caption": "科学小测 81%",
+          "aside": "分数和提醒并列",
+          "kicker": "LEARNING LOOP",
+          "dark": true
+        }
+      ]
+    },
+    {
+      "id": "modules",
+      "blueprint": "platform-rules",
+      "duration": 3.8,
+      "kicker": "HOME MODULES",
+      "titleLines": [
+        "先把四类信息",
+        "放回正确位置"
+      ],
+      "body": "每个模块只承载一个判断，家人打开时不需要再翻聊天记录。",
+      "stats": [
+        {
+          "value": "4",
+          "unit": "类",
+          "label": "日程 / 任务 / 三餐 / 教育"
+        },
+        {
+          "value": "1",
+          "unit": "屏",
+          "label": "今天最重要的家庭状态"
+        }
+      ],
+      "cards": [
+        {
+          "image": "gzc_home_brief_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_home_brief_intra.mp4",
+            "poster": "gzc_home_brief_key.jpg",
+            "focus": "face-top"
+          },
+          "title": "日程总览",
+          "caption": "接孩子 3:30 / 钢琴课 4:15",
+          "kicker": "SCHEDULE"
+        },
+        {
+          "image": "gzc_action_digest_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_action_digest_intra.mp4",
+            "poster": "gzc_action_digest_key.jpg",
+            "focus": "face-top"
+          },
+          "title": "任务与餐食",
+          "caption": "买菜完成 / 晚餐推荐",
+          "kicker": "TASKS",
+          "dark": true
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "blueprint": "information-budget",
+      "duration": 3.4,
+      "kicker": "INFORMATION BUDGET",
+      "titleLines": [
+        "不是塞满信息",
+        "而是先分层"
+      ],
+      "body": "一张卡只解决一个问题，黑块只留给当前最需要行动的提醒。",
+      "items": [
+        {
+          "label": "接孩子 3:30"
+        },
+        {
+          "label": "钢琴课 4:15"
+        },
+        {
+          "label": "倒垃圾 ✓"
+        },
+        {
+          "label": "缴水电 □",
+          "active": true
+        }
+      ],
+      "cards": [
+        {
+          "image": "gzc_weekly_menu_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_weekly_menu_intra.mp4",
+            "poster": "gzc_weekly_menu_key.jpg",
+            "focus": "none"
+          },
+          "title": "晚餐推荐",
+          "caption": "优先用冰箱已有食材",
+          "kicker": "MEAL"
+        },
+        {
+          "image": "gzc_morning_flow_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_morning_flow_intra.mp4",
+            "poster": "gzc_morning_flow_key.jpg",
+            "focus": "none"
+          },
+          "title": "提醒摘要",
+          "caption": "只保留要处理的下一步",
+          "kicker": "ACTION",
+          "dark": true
+        }
+      ]
+    },
+    {
+      "id": "meals",
+      "blueprint": "material-layouts",
+      "duration": 3.4,
+      "kicker": "MATERIAL-FIRST PUZZLE",
+      "titleLines": [
+        "三餐推荐",
+        "先让素材说话"
+      ],
+      "body": "菜品图、用时和偏好一起排版，菜单不再只是文字清单。",
+      "layouts": [
+        {
+          "label": "SALMON + TEXT",
+          "image": "salmon.png",
+          "caption": "柠檬香草三文鱼"
+        },
+        {
+          "label": "TWO STACK",
+          "image": "stirfry.png",
+          "caption": "香辣小炒鸡"
+        },
+        {
+          "label": "THREE STACK",
+          "image": "pasta.png",
+          "caption": "蔬菜意面"
+        },
+        {
+          "label": "FOUR GRID",
+          "image": "salmon.png",
+          "caption": "本周菜单参考"
+        }
+      ]
+    },
+    {
+      "id": "diagnosis",
+      "blueprint": "long-video-diagnosis",
+      "duration": 3.1,
+      "kicker": "HOME INTAKE",
+      "titleLines": [
+        "生活信息先诊断",
+        "再自动汇总"
+      ],
+      "body": "AI 先读家庭动态，再把复杂事项拆成可执行的提醒、推荐和反馈。",
+      "rows": [
+        {
+          "number": "01",
+          "label": "同步日程与作业提醒"
+        },
+        {
+          "number": "02",
+          "label": "识别今天还差什么"
+        },
+        {
+          "number": "03",
+          "label": "生成本周家庭摘要"
+        }
+      ],
+      "cards": [
+        {
+          "image": "gzc_home_brief_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_home_brief_intra.mp4",
+            "poster": "gzc_home_brief_key.jpg",
+            "focus": "face-top"
+          },
+          "title": "家人动态",
+          "caption": "今天 / 本周 / 待办",
+          "kicker": "INTAKE"
+        },
+        {
+          "image": "gzc_weekly_menu_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_weekly_menu_intra.mp4",
+            "poster": "gzc_weekly_menu_key.jpg",
+            "focus": "none"
+          },
+          "title": "餐食计划",
+          "caption": "食材复用 / 健康偏好",
+          "kicker": "MEALS"
+        },
+        {
+          "image": "gzc_learning_loop_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_learning_loop_intra.mp4",
+            "poster": "gzc_learning_loop_key.jpg",
+            "focus": "face-top"
+          },
+          "title": "学习反馈",
+          "caption": "科学小测 81%",
+          "kicker": "EDU",
+          "dark": true
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "blueprint": "closing-principles",
+      "duration": 2.5,
+      "kicker": "WRITTEN BACK TO HOME",
+      "titleLines": [
+        "全家的生活",
+        "原来可以这么省心"
+      ],
+      "body": "把日程、任务、三餐和教育写回同一套卡片规则，下一次只换内容表。",
+      "cells": [
+        "日程清楚",
+        "任务可勾",
+        "三餐推荐",
+        "学习反馈"
+      ],
+      "cards": [
+        {
+          "image": "gzc_morning_flow_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_morning_flow_intra.mp4",
+            "poster": "gzc_morning_flow_key.jpg",
+            "focus": "none"
+          },
+          "title": "周历条",
+          "caption": "接孩子 / 钢琴课 / 足球训练",
+          "kicker": "SCHEDULE"
+        },
+        {
+          "image": "gzc_action_digest_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_action_digest_intra.mp4",
+            "poster": "gzc_action_digest_key.jpg",
+            "focus": "face-top"
+          },
+          "title": "完成进度",
+          "caption": "本周进度 78%",
+          "kicker": "PROGRESS",
+          "dark": true
+        },
+        {
+          "image": "gzc_learning_loop_key.jpg",
+          "media": {
+            "type": "video",
+            "role": "guizang-card",
+            "src": "gzc_learning_loop_intra.mp4",
+            "poster": "gzc_learning_loop_key.jpg",
+            "focus": "face-top"
+          },
+          "title": "学习反馈",
+          "caption": "科学小测 81% / 得分 15/20",
+          "kicker": "EDU"
+        }
+      ]
+    }
+  ]
+}

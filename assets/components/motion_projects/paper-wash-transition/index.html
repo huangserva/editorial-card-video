@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Paper wash transition</title>
+    <script src="./gsap.min.js"></script>
+    <style>
+
+:root {
+  --paper: #ebe5d7;
+  --paper-cool: #f3f0e7;
+  --tile: #e9e5d9;
+  --ink: #091418;
+  --body: #252321;
+  --blue: #002ea6;
+  --blue-text: #2d42a5;
+  --black: #0c0b0a;
+  --reverse: #efeee9;
+  --line: #b9b3a7;
+  --card-line: #bcbbb7;
+  --caption: #66645a;
+  --orange: #d09778;
+  --serif-cn: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --sans-cn: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: "Menlo", "SFMono-Regular", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #111;
+  font-family: var(--sans-cn);
+}
+
+.edicard-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(9,20,24,0.035) 1px, transparent 1px) 95px 0 / 154px 100%,
+    linear-gradient(180deg, rgba(9,20,24,0.035) 1px, transparent 1px) 0 73px / 100% 196px,
+    radial-gradient(circle at 16% 18%, rgba(255,255,255,0.35), transparent 34%),
+    radial-gradient(circle at 88% 75%, rgba(255,255,255,0.28), transparent 38%),
+    linear-gradient(112deg, var(--paper-cool), var(--paper) 58%, #e5decd);
+}
+
+.edicard-board::before,
+.edicard-board::after {
+  content: "";
+  position: absolute;
+  left: 95px;
+  right: 95px;
+  height: 1px;
+  background: rgba(185,179,167,0.66);
+}
+
+.edicard-board::before { top: 72px; }
+.edicard-board::after { bottom: 82px; }
+
+.edicard-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(9,20,24,0.018) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 5px);
+  mix-blend-mode: multiply;
+}
+
+.edicard-component {
+  position: absolute;
+  color: var(--ink);
+}
+
+.edicard-kicker-label {
+  font-family: var(--mono);
+  color: var(--blue-text);
+  font-size: var(--kicker-size, 22px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--kicker-tracking, 8px);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.edicard-hero-title-block {
+  width: var(--hero-width, 980px);
+}
+
+.edicard-hero-title-block .kicker {
+  margin-bottom: 28px;
+}
+
+.edicard-hero-title-block .title {
+  margin: 0;
+  font-family: var(--serif-cn);
+  font-size: var(--hero-title-size, 90px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.edicard-hero-title-block .title .accent {
+  color: var(--blue);
+}
+
+.edicard-hero-title-block .body {
+  margin: 34px 0 0;
+  width: min(900px, 100%);
+  font-size: var(--hero-body-size, 34px);
+  line-height: 1.43;
+  color: var(--body);
+  font-weight: 500;
+}
+
+.edicard-blue-highlight-bar {
+  width: var(--bar-width, 930px);
+  height: var(--bar-height, 72px);
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  background: var(--blue);
+  color: var(--reverse);
+  font-family: var(--sans-cn);
+  font-size: var(--bar-font-size, 33px);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.edicard-bottom-step-strip {
+  width: var(--strip-width, 1740px);
+  height: 146px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.edicard-bottom-step-strip .step {
+  padding: 25px 28px 22px 0;
+  border-right: 1px solid rgba(185,179,167,0.58);
+}
+
+.edicard-bottom-step-strip .step:last-child { border-right: 0; }
+.edicard-bottom-step-strip .num {
+  font-family: var(--mono);
+  color: var(--blue);
+  font-size: 24px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.edicard-bottom-step-strip .label {
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 23px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.edicard-bottom-step-strip .sub {
+  margin-top: 9px;
+  font-size: 21px;
+  color: var(--caption);
+  font-weight: 600;
+}
+
+.edicard-stat-pair {
+  width: var(--stat-width, 930px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 96px;
+}
+
+.edicard-stat-pair .stat {
+  border-top: 1px solid var(--line);
+  padding-top: 34px;
+  min-height: 390px;
+}
+
+.edicard-stat-pair .value {
+  font-family: var(--serif-cn);
+  font-size: 224px;
+  line-height: 0.85;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.edicard-stat-pair .unit {
+  display: inline-block;
+  margin-left: 10px;
+  font-family: var(--sans-cn);
+  font-size: 54px;
+  transform: translateY(-24px);
+}
+
+.edicard-stat-pair .label {
+  margin-top: 34px;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--body);
+}
+
+.edicard-blue-list-reverse {
+  width: var(--list-width, 800px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 22px;
+}
+
+.edicard-blue-list-reverse .tile {
+  min-height: 126px;
+  background: var(--tile);
+  border-left: 10px solid var(--blue);
+  padding: 30px 26px 24px 28px;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  font-size: 31px;
+  font-weight: 800;
+}
+
+.edicard-blue-list-reverse .tile.reverse {
+  background: var(--black);
+  color: var(--reverse);
+  border-left-color: var(--orange);
+}
+
+.edicard-card {
+  position: absolute;
+  background: #f1f0eb;
+  border: 1px solid var(--card-line);
+  box-shadow: 0 16px 30px rgba(26, 22, 14, 0.14);
+  overflow: hidden;
+}
+
+.edicard-card.dark {
+  background: #111;
+  color: #f5f1e8;
+}
+
+.edicard-photo-card-stack {
+  width: var(--stack-width, 760px);
+  height: var(--stack-height, 590px);
+}
+
+.edicard-photo-card-stack .card-a {
+  left: 74px;
+  top: 34px;
+  width: 360px;
+  height: 512px;
+  transform: rotate(-3deg);
+}
+
+.edicard-photo-card-stack .card-b {
+  left: 320px;
+  top: 98px;
+  width: 330px;
+  height: 430px;
+  transform: rotate(3deg);
+}
+
+.edicard-photo-card-stack .card-c {
+  left: 190px;
+  top: 10px;
+  width: 300px;
+  height: 330px;
+  transform: rotate(1deg);
+}
+
+.fake-photo {
+  height: 62%;
+  background:
+    linear-gradient(145deg, rgba(0,46,166,0.36), rgba(208,151,120,0.36)),
+    linear-gradient(120deg, #d9d2c3, #f4efe4 55%, #c7bcae);
+  overflow: hidden;
+}
+
+.fake-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.88) contrast(0.96);
+}
+
+.fake-card-text {
+  padding: 16px 18px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #2c2a26;
+}
+
+.fake-card-title {
+  font-family: var(--mono);
+  color: var(--blue);
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.edicard-card.dark .fake-card-text {
+  color: #f4efe4;
+}
+
+.edicard-card.dark .fake-photo {
+  height: 55%;
+}
+
+.edicard-card.dark .fake-card-title {
+  color: #f4efe4;
+}
+
+.poster-editorial-title {
+  font-family: var(--serif-cn);
+  font-size: 28px;
+  line-height: 1.05;
+  writing-mode: vertical-rl;
+  letter-spacing: 0;
+}
+
+.poster-meta {
+  margin-top: 8px;
+  font-family: var(--mono);
+  color: var(--caption);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.edicard-reference-card-pair {
+  width: var(--pair-width, 780px);
+  height: var(--pair-height, 620px);
+  display: flex;
+  gap: 42px;
+}
+
+.edicard-reference-card-pair .pair-card {
+  position: relative;
+  width: 348px;
+  height: 552px;
+  background: #f2f1ec;
+  border: 1px solid var(--card-line);
+  box-shadow: 0 16px 26px rgba(26,22,14,0.12);
+  overflow: hidden;
+}
+
+.edicard-layout-showcase-strip {
+  width: var(--layout-width, 1740px);
+  height: 650px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 34px;
+  align-items: end;
+}
+
+.edicard-layout-showcase-strip .layout-col {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr 54px;
+}
+
+.edicard-layout-showcase-strip .layout-preview {
+  border: 1px solid var(--card-line);
+  background: #efeee8;
+  overflow: hidden;
+  position: relative;
+}
+
+.layout-preview.single .mock-photo { height: 66%; }
+.layout-preview.two { display: grid; grid-template-rows: 1fr 1fr; gap: 10px; padding: 16px; }
+.layout-preview.three { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 12px; padding: 14px; }
+.layout-preview.four { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; padding: 14px; }
+
+.mock-photo {
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(160deg, rgba(0,46,166,0.32), transparent 52%),
+    linear-gradient(24deg, #bfa891, #efe7d8 48%, #857b6d);
+}
+
+.mock-copy {
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.edicard-layout-showcase-strip .layout-label {
+  align-self: end;
+  font-family: var(--mono);
+  font-size: 29px;
+  letter-spacing: 6px;
+  font-weight: 700;
+  color: var(--caption);
+  text-transform: uppercase;
+}
+
+.edicard-long-video-diagnosis {
+  width: var(--diag-width, 1510px);
+  height: var(--diag-height, 920px);
+}
+
+.edicard-long-video-diagnosis .diag-title {
+  width: 760px;
+  font-family: var(--serif-cn);
+  font-size: 82px;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.edicard-long-video-diagnosis .diag-body {
+  width: 720px;
+  margin-top: 30px;
+  font-size: 32px;
+  line-height: 1.45;
+  color: var(--body);
+  font-weight: 500;
+}
+
+.edicard-long-video-diagnosis .diag-list {
+  position: absolute;
+  left: 0;
+  bottom: 40px;
+  width: 700px;
+}
+
+.edicard-long-video-diagnosis .diag-row {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  align-items: center;
+  min-height: 76px;
+  border-top: 1px solid var(--line);
+}
+
+.edicard-long-video-diagnosis .diag-num {
+  font-family: var(--mono);
+  color: var(--blue);
+  font-size: 26px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.edicard-long-video-diagnosis .diag-label {
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.edicard-long-video-diagnosis .diag-thumbs {
+  position: absolute;
+  right: 0;
+  top: 52px;
+  width: 670px;
+  height: 760px;
+}
+
+.edicard-long-video-diagnosis .diag-thumb {
+  position: absolute;
+  border: 1px solid var(--card-line);
+  background: #f0eee8;
+  box-shadow: 0 14px 24px rgba(26,22,14,0.13);
+  overflow: hidden;
+}
+
+.edicard-long-video-diagnosis .diag-thumb:nth-child(1) { width: 280px; height: 440px; left: 0; top: 40px; }
+.edicard-long-video-diagnosis .diag-thumb:nth-child(2) { width: 320px; height: 250px; right: 0; top: 0; }
+.edicard-long-video-diagnosis .diag-thumb:nth-child(3) { width: 330px; height: 360px; right: 55px; bottom: 20px; }
+
+.edicard-final-checklist-grid {
+  width: var(--final-width, 1700px);
+  height: var(--final-height, 845px);
+}
+
+.edicard-final-checklist-grid .final-title {
+  margin: 0;
+  width: 780px;
+  font-family: var(--serif-cn);
+  font-size: 88px;
+  line-height: 1.08;
+}
+
+.edicard-final-checklist-grid .final-body {
+  margin-top: 30px;
+  width: 720px;
+  font-size: 33px;
+  line-height: 1.43;
+  color: var(--body);
+}
+
+.edicard-final-checklist-grid .final-grid {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 880px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.edicard-final-checklist-grid .final-cell {
+  height: 128px;
+  background: var(--tile);
+  border-top: 10px solid var(--blue);
+  padding: 28px 30px;
+  font-size: 31px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.edicard-final-checklist-grid .final-stack {
+  position: absolute;
+  right: 0;
+  top: 95px;
+  width: 720px;
+  height: 600px;
+}
+
+.edicard-paper-wash-transition {
+  width: var(--transition-width, 1740px);
+  height: var(--transition-height, 900px);
+}
+
+.edicard-paper-wash-transition .wash-label {
+  font-family: var(--mono);
+  color: var(--blue-text);
+  letter-spacing: 7px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.edicard-paper-wash-transition .wash-scene {
+  position: absolute;
+  inset: 70px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.edicard-paper-wash-transition .wash-scene h3 {
+  margin: 75px 0 0;
+  font-family: var(--serif-cn);
+  font-size: 92px;
+  line-height: 1.05;
+}
+
+.edicard-paper-wash-transition .wash-panel {
+  position: absolute;
+  right: 40px;
+  top: 96px;
+  width: 550px;
+  height: 420px;
+  background: rgba(243,240,231,0.75);
+  border: 1px solid var(--card-line);
+}
+
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      .clip { position:absolute; inset:0; }
+      .clip .edicard-board { width:1920px; height:1080px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="motion-paper-wash-transition" data-start="0" data-width="1920" data-height="1080" data-duration="3">
+      <section id="motion-paper-wash-transition-scene" class="clip" data-start="0" data-duration="3" data-track-index="1">
+        <div class="edicard-board"><div class="edicard-grain"></div><div id="wash-a" class="edicard-component edicard-hero-title-block" style="left:95px;top:120px;width:980px;"><div class="kicker edicard-kicker-label">MATERIAL FIRST</div><h1 class="title">素材足够好<br>版式才会稳</h1><p class="body">先看素材，再选择布局。</p></div>
+<div id="wash-b" class="edicard-component edicard-hero-title-block" style="left:95px;top:120px;width:980px;"><div class="kicker edicard-kicker-label">WRITE BACK</div><h1 class="title">规则回写成<br><span class="accent">Skill</span></h1><p class="body">新的内容表继续复用同款风格。</p></div>
+<div id="wash-mask" style="position:absolute;inset:0;background:rgba(243,240,231,0.92);opacity:0;"></div></div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+tl.set("#wash-b", { opacity: 0, y: 24 }, 0);
+tl.to("#wash-a", { opacity: 0, y: -18, duration: 0.55, ease: "power2.inOut" }, 0.75);
+tl.to("#wash-mask", { opacity: 1, duration: 0.45, ease: "power1.inOut" }, 0.72);
+tl.to("#wash-mask", { opacity: 0, duration: 0.35, ease: "power1.inOut" }, 1.2);
+tl.to("#wash-b", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.58);
+      window.__timelines["motion-paper-wash-transition"] = tl;
+    </script>
+  </body>
+</html>

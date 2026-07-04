@@ -1,0 +1,4 @@
+interface:
+  display_name: "Editorial Card Video"
+  short_description: "Paper editorial card videos with live cards"
+  default_prompt: "Use $editorial-card-video to turn this content spec into a 20-second paper editorial card video."

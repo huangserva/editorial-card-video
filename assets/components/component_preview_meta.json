@@ -1,0 +1,175 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "components": [
+    {
+      "id": "paper-grid-background",
+      "zh": "纸感网格背景",
+      "html": "<div class=\"edicard-component edicard-paper-grid-background\" data-component-id=\"paper-grid-background\">\n  <!-- Props: baseColor:hex; gridSpacing:px; margin:px; grainOpacity:number -->\n  <div style=\"position:absolute;left:96px;top:92px;font-family:var(--mono);font-size:24px;letter-spacing:7px;color:var(--blue-text);font-weight:700;\">PAPER GRID</div>\n  <div style=\"position:absolute;left:96px;top:210px;width:980px;font-family:var(--serif-cn);font-size:92px;line-height:1.05;\">米白纸面<br>先把秩序铺好</div>\n  <div style=\"position:absolute;right:120px;bottom:130px;width:520px;height:260px;border:1px solid var(--line);background:rgba(243,240,231,0.45);\"></div>\n</div>",
+      "source": "paper-grid-background_source.png",
+      "box": [
+        90,
+        70,
+        1835,
+        1010
+      ],
+      "time": 1
+    },
+    {
+      "id": "kicker-label",
+      "zh": "英文小标",
+      "html": "<div class=\"edicard-component edicard-kicker-label\" data-component-id=\"kicker-label\">\n  <!-- Props: label:string; color:hex; size:px; tracking:px -->\n  <span>GUIZANG SOCIAL CARD SKILL</span>\n</div>",
+      "source": "kicker-label_crop_2p0s.png",
+      "box": [
+        88,
+        70,
+        830,
+        152
+      ],
+      "time": 3
+    },
+    {
+      "id": "hero-title-block",
+      "zh": "大标题块",
+      "html": "<div class=\"edicard-component edicard-hero-title-block\" data-component-id=\"hero-title-block\">\n  <!-- Props: kicker:string; titleLines:string[]; accentText?:string; body:string; highlight?:{text,width} -->\n  <div class=\"kicker edicard-kicker-label\">GUIZANG SOCIAL CARD SKILL</div>\n  <h1 class=\"title\">归藏社交卡 Skill<br><span class=\"accent\">Live Photo</span> 更新</h1>\n  <p class=\"body\">把平台限制、信息预算和素材规格写进组件，生成时直接套用同一套纸感版式。</p>\n</div>",
+      "source": "hero-title-block_source.png",
+      "box": [
+        80,
+        78,
+        1120,
+        500
+      ],
+      "time": 5
+    },
+    {
+      "id": "blue-highlight-bar",
+      "zh": "蓝色高亮条",
+      "html": "<div class=\"edicard-component edicard-blue-highlight-bar\" data-component-id=\"blue-highlight-bar\">\n  <!-- Props: text:string; width:px; height:px; color:hex -->\n  <span>先把一张卡片做得像一张好卡片。</span>\n</div>",
+      "source": "blue-highlight-bar_source.png",
+      "box": [
+        90,
+        485,
+        1080,
+        620
+      ],
+      "time": 7
+    },
+    {
+      "id": "bottom-step-strip",
+      "zh": "底部四栏步骤条",
+      "html": "<div class=\"edicard-component edicard-bottom-step-strip\" data-component-id=\"bottom-step-strip\">\n  <!-- Props: steps:Array<{number,englishLabel,chineseLabel}> -->\n  <div class=\"step\"><div class=\"num\">01 /</div><div class=\"label\">RULE</div><div class=\"sub\">先写清规则</div></div>\n  <div class=\"step\"><div class=\"num\">02 /</div><div class=\"label\">MATERIAL</div><div class=\"sub\">素材质量前置</div></div>\n  <div class=\"step\"><div class=\"num\">03 /</div><div class=\"label\">LAYOUT</div><div class=\"sub\">版式自动收敛</div></div>\n  <div class=\"step\"><div class=\"num\">04 /</div><div class=\"label\">SKILL</div><div class=\"sub\">回写成配方</div></div>\n</div>",
+      "source": "bottom-step-strip_crop_2p0s.png",
+      "box": [
+        90,
+        840,
+        1848,
+        1010
+      ],
+      "time": 9
+    },
+    {
+      "id": "stat-pair",
+      "zh": "大数字stat对",
+      "html": "<div class=\"edicard-component edicard-stat-pair\" data-component-id=\"stat-pair\">\n  <!-- Props: stats:Array<{value,unit,label}> -->\n  <div class=\"stat\"><div><span class=\"value\">3</span><span class=\"unit\">s</span></div><div class=\"label\">前三秒先成立</div></div>\n  <div class=\"stat\"><div><span class=\"value\">5</span><span class=\"unit\">s</span></div><div class=\"label\">五秒内讲完限制</div></div>\n</div>",
+      "source": "stat-pair_source.png",
+      "box": [
+        100,
+        230,
+        920,
+        820
+      ],
+      "time": 11
+    },
+    {
+      "id": "blue-list-reverse",
+      "zh": "蓝左边框列表+黑色反白块",
+      "html": "<div class=\"edicard-component edicard-blue-list-reverse\" data-component-id=\"blue-list-reverse\">\n  <!-- Props: items:Array<{label,active}>; activeColor:hex; accentColor:hex -->\n  <div class=\"tile\">信息先分层</div>\n  <div class=\"tile\">图片再入场</div>\n  <div class=\"tile reverse\">黑块放结论</div>\n  <div class=\"tile\">蓝线做结构</div>\n</div>",
+      "source": "blue-list-reverse_crop_8p5s.png",
+      "box": [
+        95,
+        630,
+        930,
+        940
+      ],
+      "time": 13
+    },
+    {
+      "id": "photo-card-stack",
+      "zh": "实拍卡片堆叠",
+      "html": "<div class=\"edicard-component edicard-photo-card-stack\" data-component-id=\"photo-card-stack\">\n  <!-- Props: cards:Array<{image,title,caption,theme}>; offsets:Array<{x,y,rotation}> -->\n  <div class=\"edicard-card card-a\"><div class=\"fake-photo\"><img src=\"./assets/salmon.png\" alt=\"\"></div><div class=\"fake-card-text\"><div class=\"fake-card-title\">MORNING CARD</div><div>暖色素材 / 卡片标题 / 内容摘要</div></div></div>\n  <div class=\"edicard-card dark card-b\"><div class=\"fake-photo\"><img src=\"./assets/reference_candidate_C.png\" alt=\"\"></div><div class=\"fake-card-text\"><div class=\"poster-editorial-title\">居家讲解</div><div class=\"poster-meta\">MORNING / 08:30</div></div></div>\n  <div class=\"edicard-card card-c\"><div class=\"fake-photo\"><img src=\"./assets/pasta.png\" alt=\"\"></div><div class=\"fake-card-text\"><div class=\"fake-card-title\">MEAL NOTE</div><div>图片入场 / 纸面留白 / 标注信息</div></div></div>\n</div>",
+      "source": "photo-card-stack_crop_2p0s.png",
+      "box": [
+        1060,
+        88,
+        1850,
+        725
+      ],
+      "time": 15
+    },
+    {
+      "id": "reference-card-pair",
+      "zh": "双实拍卡片对照",
+      "html": "<div class=\"edicard-component edicard-reference-card-pair\" data-component-id=\"reference-card-pair\">\n  <!-- Props: cards:[{image,title,caption},{image,title,caption}]; gap:px -->\n  <div class=\"pair-card\"><div class=\"fake-photo\"><img src=\"./assets/stirfry.png\" alt=\"\"></div><div class=\"fake-card-text\"><div class=\"fake-card-title\">FOOD CARD</div><div>OWNED ASSET / 纸感图文卡</div></div></div>\n  <div class=\"pair-card\"><div class=\"fake-photo\"><img src=\"./assets/reference_candidate_C.png\" alt=\"\"></div><div class=\"fake-card-text\"><div class=\"fake-card-title\">REFERENCE</div><div>OWNED IMAGEGEN / 身份参考</div></div></div>\n</div>",
+      "source": "reference-card-pair_source.png",
+      "box": [
+        990,
+        160,
+        1840,
+        790
+      ],
+      "time": 17
+    },
+    {
+      "id": "layout-showcase-strip",
+      "zh": "四版式展示条",
+      "html": "<div class=\"edicard-component edicard-layout-showcase-strip\" data-component-id=\"layout-showcase-strip\">\n  <!-- Props: layouts:Array<{label,imageSlots}> -->\n  <div class=\"layout-col\"><div class=\"layout-preview single\"><div class=\"mock-photo\"></div><div class=\"mock-copy\">标题 / 说明 / 小标</div></div><div class=\"layout-label\">SINGLE + TEXT</div></div>\n  <div class=\"layout-col\"><div class=\"layout-preview two\"><div class=\"mock-photo\"></div><div class=\"mock-photo\"></div></div><div class=\"layout-label\">TWO STACK</div></div>\n  <div class=\"layout-col\"><div class=\"layout-preview three\"><div class=\"mock-photo\"></div><div><div class=\"mock-photo\" style=\"height:48%; margin-bottom:12px\"></div><div class=\"mock-photo\" style=\"height:48%\"></div></div></div><div class=\"layout-label\">THREE STACK</div></div>\n  <div class=\"layout-col\"><div class=\"layout-preview four\"><div class=\"mock-photo\"></div><div class=\"mock-photo\"></div><div class=\"mock-photo\"></div><div class=\"mock-photo\"></div></div><div class=\"layout-label\">FOUR GRID</div></div>\n</div>",
+      "source": "layout-showcase-strip_crop_12p0s.png",
+      "box": [
+        90,
+        360,
+        1845,
+        1040
+      ],
+      "time": 19
+    },
+    {
+      "id": "long-video-diagnosis",
+      "zh": "编号诊断列表+缩略图组",
+      "html": "<div class=\"edicard-component edicard-long-video-diagnosis\" data-component-id=\"long-video-diagnosis\">\n  <!-- Props: title:string; body:string; rows:Array<{number,label}>; thumbs:Array<image> -->\n  <h2 class=\"diag-title\">长视频先诊断</h2>\n  <p class=\"diag-body\">不是直接塞素材，而是先把主题、平台和素材长度拆成可执行的卡片规则。</p>\n  <div class=\"diag-list\">\n    <div class=\"diag-row\"><div class=\"diag-num\">01</div><div class=\"diag-label\">先诊断平台限制</div></div>\n    <div class=\"diag-row\"><div class=\"diag-num\">02</div><div class=\"diag-label\">再拆素材形态</div></div>\n    <div class=\"diag-row\"><div class=\"diag-num\">03</div><div class=\"diag-label\">最后收束版式</div></div>\n  </div>\n  <div class=\"diag-thumbs\"><div class=\"diag-thumb\"><div class=\"mock-photo\"></div></div><div class=\"diag-thumb\"><div class=\"mock-photo\"></div></div><div class=\"diag-thumb\"><div class=\"mock-photo\"></div></div></div>\n</div>",
+      "source": "long-video-diagnosis_crop_16p0s.png",
+      "box": [
+        88,
+        78,
+        1620,
+        1020
+      ],
+      "time": 21
+    },
+    {
+      "id": "final-checklist-grid",
+      "zh": "结尾四格回写清单",
+      "html": "<div class=\"edicard-component edicard-final-checklist-grid\" data-component-id=\"final-checklist-grid\">\n  <!-- Props: title:string; body:string; cells:string[]; stackCards:Array<card> -->\n  <h2 class=\"final-title\">第一帧先像<br>一张好卡片</h2>\n  <p class=\"final-body\">把视觉规则写回组件库，下一次只换内容表就能生成同款纸感信息卡。</p>\n  <div class=\"final-grid\"><div class=\"final-cell\">风格语言</div><div class=\"final-cell\">组件参数</div><div class=\"final-cell\">场景蓝图</div><div class=\"final-cell\">生成入口</div></div>\n  <div class=\"final-stack\"><div class=\"edicard-photo-card-stack\"><div class=\"edicard-card card-a\"><div class=\"fake-photo\"><img src=\"./assets/salmon.png\" alt=\"\"></div><div class=\"fake-card-text\"><div class=\"fake-card-title\">MORNING CARD</div><div>暖色素材 / 卡片标题 / 内容摘要</div></div></div><div class=\"edicard-card dark card-b\"><div class=\"fake-photo\"><img src=\"./assets/reference_candidate_C.png\" alt=\"\"></div><div class=\"fake-card-text\"><div class=\"poster-editorial-title\">居家讲解</div><div class=\"poster-meta\">MORNING / 08:30</div></div></div><div class=\"edicard-card card-c\"><div class=\"fake-photo\"><img src=\"./assets/pasta.png\" alt=\"\"></div><div class=\"fake-card-text\"><div class=\"fake-card-title\">MEAL NOTE</div><div>图片入场 / 纸面留白 / 标注信息</div></div></div></div></div>\n</div>",
+      "source": "final-checklist-grid_crop_20p5s.png",
+      "box": [
+        88,
+        78,
+        1805,
+        950
+      ],
+      "time": 23
+    },
+    {
+      "id": "paper-wash-transition",
+      "zh": "章节纸感淡入淡出",
+      "html": "<div class=\"edicard-component edicard-paper-wash-transition\" data-component-id=\"paper-wash-transition\">\n  <!-- Props: outgoingTitle:string; incomingTitle:string; durationSec:number; washOpacity:number -->\n  <div class=\"wash-label\">CHAPTER WASH</div>\n  <div class=\"wash-scene\"><h3>上一页淡出<br>下一页浮现</h3><div class=\"wash-panel\"></div></div>\n</div>",
+      "source": "paper-wash-transition_source.jpg",
+      "box": [
+        90,
+        70,
+        1840,
+        1010
+      ],
+      "time": 25
+    }
+  ]
+}
